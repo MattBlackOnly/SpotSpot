@@ -63,8 +63,9 @@ class PlaylistManager:
     def refresh_jellyfin_library(self):
         try:
             logging.info("Refreshing Jellyfin library...")
-            url = f"{self.config.jellyfin_address}/Library/Refresh?api_key={self.config.jellyfin_api_key}"
-            response = requests.post(url)
+            url = f"{self.config.jellyfin_address.rstrip('/')}/Library/Refresh"
+            headers = {"Authorization": f'MediaBrowser Token="{self.config.jellyfin_api_key}"'}
+            response = requests.post(url, headers=headers, timeout=30)
 
             if response.status_code == 204:
                 logging.info("Jellyfin library refreshed successfully.")
